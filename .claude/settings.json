@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 .claude/skills/fin-corretor/scripts/*)",
+      "mcp__notion__notion-fetch",
+      "mcp__notion__notion-search",
+      "mcp__intercom__fetch",
+      "mcp__intercom__get_conversation",
+      "mcp__intercom__search_articles",
+      "mcp__intercom__get_article"
+    ],
+    "deny": [
+      "mcp__notion__notion-update-page",
+      "mcp__notion__notion-create-pages",
+      "mcp__notion__notion-create-comment",
+      "mcp__notion__notion-move-pages",
+      "mcp__notion__notion-delete-pages",
+      "mcp__intercom__apply_proposals",
+      "mcp__intercom__update_article",
+      "mcp__intercom__create_article",
+      "mcp__intercom__add_internal_note"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/dica_inicio.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

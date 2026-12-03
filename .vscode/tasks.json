@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Fin: Analisar card",
+      "type": "shell",
+      "command": "claude \"/fin-analisar ${input:card} ${input:conversaTeste}\"",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Fin: Revalidar card",
+      "type": "shell",
+      "command": "claude \"/fin-revalidar ${input:card} ${input:novaConversaTeste}\"",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Fin: Abrir dashboard",
+      "type": "shell",
+      "windows": {
+        "command": "start \"\" \"${workspaceFolder}\\logs\\dashboard.html\""
+      },
+      "osx": {
+        "command": "open \"${workspaceFolder}/logs/dashboard.html\""
+      },
+      "linux": {
+        "command": "xdg-open \"${workspaceFolder}/logs/dashboard.html\""
+      },
+      "presentation": {
+        "reveal": "never"
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    { "id": "card", "type": "promptString", "description": "Link do card no Notion" },
+    { "id": "conversaTeste", "type": "promptString", "description": "ID da conversa de teste aberta" },
+    { "id": "novaConversaTeste", "type": "promptString", "description": "ID de uma NOVA conversa de teste aberta (diferente da 1ª simulação)" }
+  ]
+}

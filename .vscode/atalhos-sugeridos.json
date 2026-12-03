@@ -1,0 +1,8 @@
+// Atalhos de teclado são configurados por usuário, não por projeto.
+// Copie os itens abaixo para o seu keybindings.json
+// (Ctrl+Shift+P → "Preferências: Abrir Atalhos de Teclado (JSON)").
+[
+  { "key": "ctrl+alt+a", "command": "workbench.action.tasks.runTask", "args": "Fin: Analisar card" },
+  { "key": "ctrl+alt+r", "command": "workbench.action.tasks.runTask", "args": "Fin: Revalidar card" },
+  { "key": "ctrl+alt+d", "command": "workbench.action.tasks.runTask", "args": "Fin: Abrir dashboard" }
+]

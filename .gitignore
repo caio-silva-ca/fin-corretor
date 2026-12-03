@@ -1,0 +1,9 @@
+# Segredos
+.env*
+!.env.example
+
+# Saídas geradas pela skill (não versionar)
+correcoes/*
+!correcoes/.gitkeep
+logs/
+cache/

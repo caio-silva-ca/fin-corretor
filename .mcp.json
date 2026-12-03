@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "notion": { "type": "http", "url": "https://mcp.notion.com/mcp" },
+    "intercom": { "type": "http", "url": "https://mcp.intercom.com/mcp" }
+  }
+}
