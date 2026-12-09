@@ -8,9 +8,9 @@ Agente que analisa cards de correção do bot Fin (Cami), reproduz a conversa nu
 - Pedidos em texto livre equivalentes ("analisa esse card", "corrigi o card X") seguem o mesmo fluxo.
 
 ## Regras do projeto
-- Saída só em `logs/`. Depois de cada etapa, regenere `logs/dashboard.html` com o script `gerar_dashboard.py`. Nada é escrito no Notion nem aplicado no Intercom.
+- Saída só em `logs/`. Depois de cada etapa, regenere `logs/dashboard.html` com o script `gerar_dashboard.py`. Nada é aplicado no Intercom; no Notion só a nota de card resolvido (ver abaixo).
 - Cards vêm só dos links que o usuário passa; não busque cards por outro critério.
-- Nada é alterado no Notion.
+- Nada é alterado no Notion, com uma única exceção: quando o veredito da revalidação for **Resolvido**, acrescente ao fim do card uma nota curta no formato `🤖 @hoje @<usuário> → Resolvido. Solução: <1 frase>.` (detalhes na etapa 4 da skill). Não altere propriedades nem outro conteúdo do card.
 - Logs não têm dado pessoal de cliente: o dashboard é publicado para a empresa inteira.
 - Toda simulação precisa de uma conversa de teste aberta enviada pelo usuário. Sem ela, cobre e pare.
 - Mensagens ao Operator gastam créditos: use o snapshot diário em `cache/` e só pergunte ao Operator o que o snapshot não responde.

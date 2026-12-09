@@ -16,7 +16,7 @@ Fluxo por card, sempre registrado em `logs/`:
 
 ## Regras que nunca mudam
 
-- **Só leitura no Notion e no Intercom.** Não escreve no card, não muda nenhuma propriedade, não aplica proposal do Operator, não edita artigo. A saída é só arquivo em `logs/` e o dashboard publicado.
+- **Só leitura no Notion e no Intercom**, exceto a nota de card resolvido (etapa 4, passo 4). Não muda nenhuma propriedade, não aplica proposal do Operator, não edita artigo. A saída é arquivo em `logs/`, o dashboard publicado e, só quando o caso for resolvido, essa nota no card.
 - **Cards:** só os links que o usuário passar no Claude Code. Nunca busca nem filtra cards por conta própria.
 - **Sem dado pessoal nos logs.** O dashboard é publicado para a empresa inteira. Nunca grave nome, e-mail, telefone, CPF/CNPJ, ID de empresa, ID de nota ou print do cliente. Use "cliente"; no roteiro, nomes fictícios. Trechos de mensagens do cliente só se não tiverem dado pessoal (troque por [removido] se tiverem).
 - **Conversa de teste é do usuário.** Cada simulação exige uma conversa aberta, com o Fin ativo, criada pelo usuário. Se ele pedir uma simulação sem enviar o ID, **cobre o ID e pare**. Nunca reuse a conversa da simulação anterior nem a conversa original do cliente.
@@ -74,6 +74,11 @@ Só quando o usuário avisar que implementou **e** enviar uma nova conversa de t
 1. Leia `00-analise.md` e `02-correcao.md` da pasta do card. Pergunte o que de fato foi implementado se diferir da proposta, e registre.
 2. Rode a simulação com **o mesmo roteiro** da etapa 2 (mesma primeira mensagem e mesmas instruções). Mude o roteiro só se o usuário pedir; nesse caso registre a mudança.
 3. Registre no mesmo formato da etapa 2, mais a comparação **antes × depois** por critério de aceite e o veredito: **Resolvido / Parcial / Não resolvido / Inconclusivo**, além de regressões ou problemas novos.
+4. **Card resolvido → atualize o card no Notion.** Quando o veredito for **Resolvido** (inclusive quando o usuário decidir considerar como resolvido), acrescente ao **fim do corpo do card** (`notion-update-page`, inserindo conteúdo; nada de apagar ou reescrever o que existe, nem mexer em propriedades) uma única linha neste formato:
+   `🤖 <mention-date start="AAAA-MM-DD"/> <mention-user url="user://<id do usuário>"/> → Resolvido. Solução: <o que foi feito, em uma frase>.`
+   - O emoji 🤖 é obrigatório. A data é a de hoje (menção de data) e o usuário é quem pediu a revalidação (menção de pessoa; descubra o ID com `notion-get-self`/`notion-get-users`, nunca invente).
+   - Texto sempre curto e objetivo, uma frase: diga só o que resolveu (ex.: "Adicionado novo cenário ao procedimento para desambiguar problemas de MFA."). Sem histórico, sem lista de tudo que foi proposto, sem dado pessoal.
+   - Só para **Resolvido**. Parcial, Não resolvido e Inconclusivo não escrevem no card. Não duplique: se o card já tiver uma nota 🤖 igual, não escreva de novo. Mostre ao usuário o texto escrito no relatório do chat.
 
 ## Dashboard
 
