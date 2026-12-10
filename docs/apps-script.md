@@ -1,9 +1,9 @@
 # Dashboard no Google Apps Script
 
 ## Fluxo
-1. **Claude Code** — `/fin-analisar <link do card> <conversa de teste>`: análise, simulação antes, proposta de correção; gera `logs/dashboard.html` e publica.
+1. **Claude Code** — `/fin-analisar <link do card>`: análise, simulação antes, proposta de correção; gera `logs/dashboard.html` e publica.
 2. **Dashboard (Apps Script)** — você lê o resultado e implementa a correção no Fin.
-3. **Claude Code** — `/fin-revalidar <link do card> <nova conversa de teste>`: simulação depois e veredito; republica o dashboard.
+3. **Claude Code** — `/fin-revalidar <link do card>`: simulação depois e veredito; republica o dashboard.
 4. **Dashboard** — veredito antes × depois.
 
 Nada é escrito no Notion em nenhuma etapa.

@@ -4,7 +4,7 @@ Antes de escrever, leia a conversa original inteira e responda: **por que o Fin 
 
 ## Campos
 
-**Primeira mensagem do cliente** — o texto que abriu a conversa original (ou a pergunta que levou ao erro, se o erro aconteceu depois). Mantenha o jeito de escrever do cliente.
+**Primeira mensagem do cliente** — enviada pelo `sunco_sim.py abrir` logo depois do preâmbulo de identificação ("Como posso ajudar hoje?"). É o texto que abriu a conversa original (ou a pergunta que levou ao erro, se o erro aconteceu depois). Mantenha o jeito de escrever do cliente.
 
 **Instruções de acompanhamento** — 2 a 5 frases curtas cobrindo:
 - o que o cliente sabe e o que quer;
@@ -15,9 +15,9 @@ Antes de escrever, leia a conversa original inteira e responda: **por que o Fin 
 Exemplo:
 > Depois da primeira orientação, responde só "não consegui". Se perguntado, explica em que etapa travou (a opção não aparece na tela).
 
-**Dados injetados** — o usuário de teste não tem os dados do cliente real (notas com erro, integração, plano). Liste o que o cliente vai **dizer por mensagem** para substituir esses dados (ex.: "minha nota deu o erro E0039: <texto do erro>"). Diga o risco: ações/data connectors do procedimento vão consultar o usuário de teste e podem devolver outro resultado; se isso desviar a conversa, a simulação fica Inconclusiva.
+**Dados injetados** — a simulação usa a conta de teste (a do `EMAIL_SUPORTE_TESTE`), que não tem os dados do cliente real (notas com erro, integração, plano). Liste o que o cliente vai **dizer por mensagem** para substituir esses dados (ex.: "minha nota deu o erro E0039: <texto do erro>"). Diga o risco: ações/data connectors do procedimento vão consultar o usuário de teste e podem devolver outro resultado; se isso desviar a conversa, a simulação fica Inconclusiva.
 
-**Anexos** — se o cliente mandou print e ele é importante para o erro, registre e use `--anexo <URL pública>` (só se o usuário fornecer a URL).
+**Anexos** — se o cliente mandou print e ele é importante para o erro, registre e use `sunco_sim.py send "<texto>" --anexo <URL pública>` (só se o usuário fornecer a URL).
 
 **Ponto de verificação** — qual resposta do Fin decide se o problema continua (ex.: "a resposta depois do 'não consegui'").
 

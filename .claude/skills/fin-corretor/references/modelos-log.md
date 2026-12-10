@@ -38,14 +38,15 @@ Origem dos critérios: <card | confirmado pelo usuário em DD/MM>
 ## 01-simulacao-antes.md e 03-simulacao-depois.md
 ```
 # Simulação <antes|depois> — <título do card>
-Conversa de teste: <ID> · <DD/MM/AAAA HH:MM>
+Conversa de teste: <conversa_intercom> (aberta pelo agente via Sunshine) · <DD/MM/AAAA HH:MM>
+Preâmbulo de identificação: automático (<N> passos)
 Roteiro: igual ao de 00-analise.md | alterado: <o quê e por quê>
 <só no depois> Correção implementada: <o que o usuário disse que implementou>
 
 ## Transcrição
 [HH:MM:SS] CLIENTE: ...
 [HH:MM:SS] FIN (<procedimento, se houver>): ...
-Encerramento: <6 respostas | resolvido | transbordo | timeout | cliente sem mais o que dizer>
+Encerramento: <6 respostas | resolvido | transbordo do Fin | timeout | cliente sem mais o que dizer> · depois: transbordo de teste (estado no Fin: <estado_fin>)
 Improvisos do cliente simulado: <lista ou "nenhum">
 
 ## Procedimentos e fontes usados

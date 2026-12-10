@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Simulação de conversa com o Fin pela API REST do Intercom.
+"""Leitura de conversas do Fin pela API REST do Intercom.
 
-Funciona numa conversa de teste JÁ ABERTA e com o Fin ativo (criada por você).
+As simulações agora são abertas e conduzidas por sunco_sim.py (canal real, sem ID manual).
+Use este script para `dump` e `transcript` com o `conversa_intercom` que o sunco_sim.py devolve.
+`check`, `send` e `wait` ficam como legado, para uma conversa de teste aberta à mão.
 O script fala como o contato da conversa e lê as respostas consultando a API.
 
 Comandos:
