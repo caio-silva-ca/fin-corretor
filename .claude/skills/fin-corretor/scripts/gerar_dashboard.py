@@ -163,9 +163,9 @@ def status_depois(t):
 
 
 VAZIO = {
-    "antes": "A primeira simulação ainda não rodou. Rode <code>/fin-analisar</code> com uma conversa de teste aberta.",
+    "antes": "A primeira simulação ainda não rodou. Rode <code>/fin-analisar</code> com o link do card.",
     "correcao": "Ainda não há proposta de correção. Ela é gerada logo depois da primeira simulação.",
-    "depois": "A simulação depois ainda não rodou. Quando implementar a correção, rode <code>/fin-revalidar</code> com uma nova conversa de teste aberta.",
+    "depois": "A simulação depois ainda não rodou. Quando implementar a correção, rode <code>/fin-revalidar</code> com o link do card.",
 }
 
 

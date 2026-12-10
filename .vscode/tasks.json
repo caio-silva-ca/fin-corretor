@@ -4,7 +4,7 @@
     {
       "label": "Fin: Analisar card",
       "type": "shell",
-      "command": "claude \"/fin-analisar ${input:card} ${input:conversaTeste}\"",
+      "command": "claude \"/fin-analisar ${input:card}\"",
       "presentation": {
         "reveal": "always",
         "panel": "dedicated",
@@ -15,7 +15,7 @@
     {
       "label": "Fin: Revalidar card",
       "type": "shell",
-      "command": "claude \"/fin-revalidar ${input:card} ${input:novaConversaTeste}\"",
+      "command": "claude \"/fin-revalidar ${input:card}\"",
       "presentation": {
         "reveal": "always",
         "panel": "dedicated",
@@ -42,8 +42,6 @@
     }
   ],
   "inputs": [
-    { "id": "card", "type": "promptString", "description": "Link do card no Notion" },
-    { "id": "conversaTeste", "type": "promptString", "description": "ID da conversa de teste aberta" },
-    { "id": "novaConversaTeste", "type": "promptString", "description": "ID de uma NOVA conversa de teste aberta (diferente da 1ª simulação)" }
+    { "id": "card", "type": "promptString", "description": "Link do card no Notion" }
   ]
 }
