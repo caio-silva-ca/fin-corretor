@@ -26,7 +26,9 @@ def inline(t):
 
 
 def md(texto):
-    out, i, linhas = [], 0, texto.splitlines()
+    out, i = [], 0
+    # tira o ">" de citação antes de tudo: listas dentro de citação travavam o laço de itens
+    linhas = [re.sub(r"^>\s?", "", x) for x in texto.splitlines()]
     para = []
 
     def fecha_para():
