@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hub de Melhoria - Fin | Análise de Melhorias do Agente</title>
+<style>
+:root {
+  --bg: #F6F8FB;
+  --surface: #FFFFFF;
+  --surface-subtle: #F9FAFC;
+  --ink: #111827;
+  --ink-secondary: #4B5563;
+  --muted: #6B7280;
+  --border: #E5E7EB;
+  --border-strong: #D1D5DB;
+
+  --blue: #1D4ED8;
+  --blue-bg: #EFF6FF;
+  --blue-border: #BFDBFE;
+
+  --amber: #B45309;
+  --amber-accent: #F59E0B;
+  --amber-bg: #FFFBEB;
+  --amber-highlight: #FEF3C7;
+  --amber-border: #FDE68A;
+
+  --purple: #6D28D9;
+  --purple-bg: #F5F3FF;
+  --purple-border: #DDD6FE;
+
+  --teal: #0F766E;
+  --teal-bg: #F0FDFA;
+  --teal-border: #99F6E4;
+
+  --green: #15803D;
+  --green-bg: #DCFCE7;
+  --green-border: #BBF7D0;
+
+  --red: #B91C1C;
+  --red-bg: #FEE2E2;
+  --red-border: #FECACA;
+
+  --slate: #475569;
+  --slate-bg: #F1F5F9;
+  --slate-border: #CBD5E1;
+
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body {
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* Topbar */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.brand-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--blue);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 54px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--blue);
+  border-bottom: 2px solid var(--blue);
+  cursor: pointer;
+}
+
+/* Container Principal */
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 24px 72px;
+}
+
+/* Cabeçalho da Tela Inicial */
+.page-header { margin-bottom: 22px; }
+.page-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+.page-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* KPI Grid (2 cards iguais) */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  box-shadow: var(--shadow-xs);
+}
+.kpi-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-bottom: 6px;
+}
+.kpi-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.kpi-value {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.kpi-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.kpi-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Badges / Pills */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.badge-proc { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-border); }
+.badge-guid { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+.badge-cont { background: var(--purple-bg); color: var(--purple); border-color: var(--purple-border); }
+.badge-aud  { background: var(--teal-bg); color: var(--teal); border-color: var(--teal-border); }
+.badge-flux { background: var(--slate-bg); color: var(--slate); border-color: var(--slate-border); }
+
+.badge-alta  { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+.badge-media { background: var(--amber-highlight); color: var(--amber); border-color: var(--amber-border); }
+.badge-baixa { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+.badge-neutro { background: var(--slate-bg); color: var(--slate); border-color: var(--slate-border); }
+
+/* Painel de Filtros e Busca */
+.filter-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-xs);
+}
+.search-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.search-input-wrap {
+  position: relative;
+  flex: 1;
+}
+.search-input-wrap svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  padding: 9px 12px 9px 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  background: var(--surface);
+}
+.search-input::placeholder { color: #9CA3AF; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--surface-subtle); color: var(--ink); }
+.btn-primary {
+  background: #111827;
+  color: #FFFFFF;
+  border-color: #111827;
+}
+.btn-primary:hover { background: #1F2937; color: #FFFFFF; }
+.btn-sm { padding: 6px 11px; font-size: 12.5px; }
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.filter-group {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  background: var(--surface-subtle);
+}
+.filter-group-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.chip {
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.12s;
+}
+.chip:hover { border-color: var(--blue); color: var(--blue); }
+.chip.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #FFFFFF;
+}
+
+/* Tabela / Lista de Conversas */
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.table-header {
+  display: grid;
+  grid-template-columns: minmax(280px, 2.4fr) minmax(135px, 1.1fr) 105px 190px 115px 125px;
+  gap: 14px;
+  padding: 11px 20px;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.table-row {
+  display: grid;
+  grid-template-columns: minmax(280px, 2.4fr) minmax(135px, 1.1fr) 105px 190px 115px 125px;
+  gap: 14px;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s;
+  position: relative;
+}
+.table-row:last-child { border-bottom: 0; }
+.table-row:hover { background: #F8FAFC; }
+.table-row.is-active {
+  box-shadow: inset 3px 0 0 var(--blue);
+  background: #F8FAFF;
+}
+.row-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+  line-height: 1.35;
+}
+.row-title a { color: inherit; text-decoration: none; }
+.row-title a:hover { color: var(--blue); }
+.row-meta {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.alavancas-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Mini Stepper de Status na Lista */
+.mini-stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #CBD5E1;
+}
+.step-dot.bom { background: var(--blue); }
+.step-dot.ruim { background: var(--red); }
+.step-dot.duvida { background: var(--amber-accent); }
+.step-dot.verde { background: var(--green); }
+.step-pill {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 10.5px;
+}
+
+.notion-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.notion-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: var(--surface-subtle);
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.pagination {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.page-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+.page-btn.active {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+.page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* =========================================================
+   TELA DE DETALHE / CORREÇÃO
+   ========================================================= */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--blue);
+  margin-bottom: 14px;
+}
+.detail-header { margin-bottom: 20px; }
+.detail-header h1 {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Barra de Metadados (Alavancas + Confiança + Expandir/Colapsar) */
+.meta-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+.meta-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.meta-card-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.meta-card-title svg { color: var(--blue); }
+.confidence-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.confidence-bar {
+  width: 56px;
+  height: 6px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.confidence-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+}
+.meta-actions {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* Accordions Principais */
+details.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+details.section-card > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  user-select: none;
+}
+details.section-card > summary::-webkit-details-marker { display: none; }
+.chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  transition: transform 0.16s ease;
+  flex-shrink: 0;
+}
+details[open] > summary .chevron { transform: rotate(90deg); }
+
+.summary-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.dot-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.dot-tag i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* DESTAQUE ESPECIAL PARA A SEÇÃO CORREÇÃO SUGERIDA */
+details.section-card.correcao-highlight {
+  border: 1.5px solid var(--amber-accent);
+  background: #FFFDF7;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.08);
+}
+details.section-card.correcao-highlight > summary {
+  background: linear-gradient(90deg, #FFFBEB 0%, #FEF3C7 100%);
+  border-bottom: 1px solid var(--amber-border);
+  padding: 16px 20px;
+}
+.correcao-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.correcao-title-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #92400E;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.correcao-subtitle {
+  font-size: 12px;
+  font-weight: 500;
+  color: #B45309;
+}
+.badge-recomendada {
+  margin-left: auto;
+  background: #FDE68A;
+  color: #92400E;
+  border: 1px solid #F59E0B;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.section-body {
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--border);
+}
+details.section-card.correcao-highlight .section-body {
+  border-top: 0;
+  background: #FFFDF7;
+}
+
+/* Subelementos (details.sub) */
+details.sub {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+details.sub:last-child { margin-bottom: 0; }
+details.sub > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+}
+details.sub > summary::-webkit-details-marker { display: none; }
+details.sub[open] > summary {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+.sub-meta-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.subcorpo {
+  padding: 14px 16px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+.subcorpo p { margin: 0 0 10px; }
+.subcorpo p:last-child { margin-bottom: 0; }
+.subcorpo ul, .subcorpo ol { margin: 6px 0 10px; padding-left: 20px; }
+.subcorpo li { margin-bottom: 5px; }
+.subcorpo li.check { list-style: none; margin-left: -18px; }
+.subcorpo code {
+  background: var(--slate-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.subcorpo pre {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: var(--radius-md);
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+/* Diff / Destaque Lado a Lado: Atual vs Sugestão do Agente */
+.diff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 14px;
+  margin-top: 8px;
+}
+.diff-grid.single-col {
+  grid-template-columns: 1fr;
+}
+.diff-card-atual {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-left: 3px solid #9CA3AF;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+.diff-card-atual-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.diff-card-proposto {
+  background: var(--amber-bg);
+  border: 1.5px solid var(--amber-accent);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.08);
+}
+.diff-card-proposto-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #B45309;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.diff-card-proposto-body {
+  color: #1F2937;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.diff-porque {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--amber-border);
+  font-size: 12.5px;
+  color: #78350F;
+}
+.diff-porque strong { color: #92400E; }
+
+/* Tabelas internas */
+.tabela { overflow-x: auto; margin: 10px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+/* Card de Notas Manuais & Notion Sync */
+.notes-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-top: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.notes-header {
+  margin-bottom: 12px;
+}
+.notes-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+.notes-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.notes-textarea {
+  width: 100%;
+  min-height: 105px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  resize: vertical;
+  background: var(--surface);
+  transition: border-color 0.15s;
+}
+.notes-textarea:focus {
+  border-color: var(--blue);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+}
+.notes-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+.sync-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+}
+.sync-status.pending { color: var(--muted); font-weight: 500; }
+
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--muted);
+}
+
+@media (max-width: 1024px) {
+  .filters-grid { grid-template-columns: repeat(2, 1fr); }
+  .table-header { display: none; }
+  .table-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .meta-bar { grid-template-columns: 1fr; }
+  .diff-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .filters-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" id="nav-home">
+      <span class="brand-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 2v6"/><circle cx="9" cy="14" r="1.5" fill="currentColor"/><circle cx="15" cy="14" r="1.5" fill="currentColor"/></svg>
+      </span>
+      <span>Hub de Melhoria - Fin</span>
+    </div>
+    <div class="nav-tab" id="nav-tab-conversas">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>Conversas &amp; Análise</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- TELA INICIAL (LISTAGEM) -->
+  <main id="painel">
+    <div class="page-header">
+      <h1>Análise de Melhorias do Agente</h1>
+      <p id="subtitulo-atualizacao">Acompanhe, corrija e sincronize sugestões de melhoria geradas a partir de conversas com clientes</p>
+    </div>
+
+    <div class="kpi-grid" id="resumo-kpis"></div>
+
+    <div class="filter-box">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input class="search-input" id="busca" type="search" placeholder="Buscar por ID da conversa, assunto, regra ou trecho..." aria-label="Buscar conversa">
+        </div>
+        <button class="btn" id="btn-limpar-filtros" type="button">Limpar filtros</button>
+        <button class="btn" id="btn-exportar-csv" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar CSV
+        </button>
+      </div>
+
+      <div class="filters-grid">
+        <div class="filter-group">
+          <span class="filter-group-label">Alavanca</span>
+          <div class="filter-chips" id="filtro-alavanca">
+            <span class="chip" data-val="Procedimento">Procedimento</span>
+            <span class="chip" data-val="Guidance">Guidance</span>
+            <span class="chip" data-val="Conteúdo">Conteúdo</span>
+            <span class="chip" data-val="Audiência">Audiência</span>
+            <span class="chip" data-val="Fluxo">Fluxo</span>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-group-label">Confiança</span>
+          <div class="filter-chips" id="filtro-confianca">
+            <span class="chip" data-val="Alta">Alta</span>
+            <span class="chip" data-val="Média">Média</span>
+            <span class="chip" data-val="Baixa">Baixa</span>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-group-label">Status</span>
+          <div class="filter-chips" id="filtro-status">
+            <span class="chip" data-val="pendente">Pendentes / Em Correção</span>
+            <span class="chip" data-val="resolvido">Resolvidas</span>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-group-label">Notion</span>
+          <div class="filter-chips" id="filtro-notion">
+            <span class="chip" data-val="com">Sincronizados</span>
+            <span class="chip" data-val="sem">Não Sincronizados</span>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-group-label">Período</span>
+          <div class="filter-chips" id="filtro-periodo">
+            <span class="chip active" data-val="todos">Todo o período</span>
+            <span class="chip" data-val="7">Últimos 7 dias</span>
+            <span class="chip" data-val="30">Últimos 30 dias</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-header">
+        <div>Conversa / ID / Assunto</div>
+        <div>Alavancas</div>
+        <div>Confiança</div>
+        <div>Status</div>
+        <div>Card Notion</div>
+        <div style="text-align:right">Ação</div>
+      </div>
+      <div id="lista"></div>
+      <div class="table-footer" id="rodape-tabela"></div>
+    </div>
+  </main>
+
+  <!-- TELA DE DETALHE / CORREÇÃO -->
+  <main id="detalhe" hidden></main>
+</div>
+
+<script id="dados" type="application/json">__DADOS__</script>
+
+<script>
+(function() {
+  const rawJson = document.getElementById('dados').textContent.trim();
+  let DADOS = [];
+  try {
+    DADOS = JSON.parse(rawJson);
+  } catch (e) {
+    console.error('Erro ao ler JSON de dados:', e);
+  }
+
+  // Acesso seguro ao navegador: em iframe sandbox (Apps Script) localStorage e history podem lançar erro
+  function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function setHash(h) {
+    try { history.replaceState(null, '', h); }
+    catch (e) { try { location.hash = h; } catch (_) {} }
+  }
+  function idDoHash() {
+    let h = '';
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; }
+    if (h.startsWith('c-')) return h.slice(2);
+    if (h.startsWith('/')) return h.slice(1);
+    return '';
+  }
+
+  // Estado dos filtros e paginação
+  const state = {
+    busca: '',
+    alavanca: '',
+    confianca: '',
+    status: '',
+    notion: '',
+    periodo: 'todos',
+    pagina: 1,
+    porPagina: 15,
+    ativoId: null
+  };
+
+  // Helpers de formatação
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function parseDateBR(dateStr) {
+    if (!dateStr) return null;
+    const parts = dateStr.split('/');
+    if (parts.length !== 3) return null;
+    return new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]));
+  }
+
+  function getNotionCode(url) {
+    if (!url) return '';
+    const clean = url.replace(/\/$/, '').split('/').pop();
+    return clean ? '#' + clean.slice(0, 7) : '#Card';
+  }
+
+  function normalizeConfianca(conf) {
+    const c = (conf || '').replace(/\.$/, '').trim();
+    if (!c) return { label: 'Não informada', tier: 'neutro', pct: 30, color: '#9CA3AF' };
+    if (/alta/i.test(c) && !/média/i.test(c)) return { label: c, tier: 'Alta', pct: 95, color: '#16A34A' };
+    if (/média/i.test(c)) return { label: c, tier: 'Média', pct: 60, color: '#F59E0B' };
+    if (/baixa/i.test(c)) return { label: c, tier: 'Baixa', pct: 28, color: '#DC2626' };
+    return { label: c, tier: 'neutro', pct: 50, color: '#6B7280' };
+  }
+
+  function renderAlavancaBadge(nome) {
+    const n = nome.trim();
+    if (!n) return '';
+    let cls = 'badge-flux';
+    let icon = '•';
+    if (/procedimento/i.test(n)) { cls = 'badge-proc'; icon = '⚙'; }
+    else if (/guidance/i.test(n)) { cls = 'badge-guid'; icon = '💡'; }
+    else if (/conte[úu]do/i.test(n)) { cls = 'badge-cont'; icon = '📄'; }
+    else if (/audi[êe]ncia/i.test(n)) { cls = 'badge-aud'; icon = '👥'; }
+    else if (/fluxo/i.test(n)) { cls = 'badge-flux'; icon = '🔀'; }
+    return `<span class="badge ${cls}">${icon} ${escapeHtml(n)}</span>`;
+  }
+
+  function renderAlavancasList(alavancasStr) {
+    if (!alavancasStr) return '<span class="badge badge-neutro">Não definida</span>';
+    return alavancasStr
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean)
+      .map(renderAlavancaBadge)
+      .join('');
+  }
+
+  function renderConfiancaBadge(confStr) {
+    const info = normalizeConfianca(confStr);
+    if (info.tier === 'Alta') {
+      return `<span class="badge badge-alta"><span class="badge-dot"></span> ${escapeHtml(info.label)}</span>`;
+    }
+    if (info.tier === 'Média') {
+      return `<span class="badge badge-media">▲ ${escapeHtml(info.label)}</span>`;
+    }
+    if (info.tier === 'Baixa') {
+      return `<span class="badge badge-baixa"><span class="badge-dot"></span> ${escapeHtml(info.label)}</span>`;
+    }
+    return `<span class="badge badge-neutro">${escapeHtml(info.label)}</span>`;
+  }
+
+  function isResolvida(item) {
+    const depois = (item.etapas || []).find(e => /depois/i.test(e.nome));
+    // "Não resolvido" não conta: só o rótulo exato "Resolvido" (ou "Corrigido")
+    if (depois && /^\s*(resolvido|corrigido)\s*$/i.test(depois.rotulo)) return true;
+    return false;
+  }
+
+  // Renderiza KPIs
+  function renderKPIs() {
+    const total = DADOS.length;
+    const pendentes = DADOS.filter(d => !isResolvida(d)).length;
+    const resolvidas = total - pendentes;
+
+    let alta = 0, media = 0, baixa = 0, comConf = 0;
+    DADOS.forEach(d => {
+      const t = normalizeConfianca(d.confianca).tier;
+      if (t === 'Alta') { alta++; comConf++; }
+      else if (t === 'Média') { media++; comConf++; }
+      else if (t === 'Baixa') { baixa++; comConf++; }
+    });
+
+    const pctAlta = comConf ? Math.round((alta / comConf) * 100) : 0;
+    const pctMedia = comConf ? Math.round((media / comConf) * 100) : 0;
+    const pctBaixa = comConf ? Math.max(0, 100 - pctAlta - pctMedia) : 0;
+    const scoreGeral = comConf ? Math.round(((alta * 1 + media * 0.65 + baixa * 0.3) / comConf) * 100) : 0;
+
+    document.getElementById('resumo-kpis').innerHTML = `
+      <div class="kpi-card">
+        <div class="kpi-label">Total Analisado</div>
+        <div class="kpi-value-row">
+          <span class="kpi-value">${total} conversas</span>
+          <span class="kpi-sub" style="color:var(--green);font-weight:600">${resolvidas} resolvidas</span>
+        </div>
+        <div class="kpi-sub">${pendentes} pendentes de revisão / validação</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Confiança Média das Análises</div>
+        <div class="kpi-value-row">
+          <span class="kpi-value">${scoreGeral}% Geral</span>
+          <span class="kpi-sub">(${comConf} classificadas)</span>
+        </div>
+        <div class="kpi-pills">
+          <span class="badge badge-alta">Alta: ${pctAlta}% (${alta})</span>
+          <span class="badge badge-media">Média: ${pctMedia}% (${media})</span>
+          <span class="badge badge-baixa">Baixa: ${pctBaixa}% (${baixa})</span>
+        </div>
+      </div>
+    `;
+  }
+
+  // Filtragem
+  function getFilteredData() {
+    let maxDate = null;
+    DADOS.forEach(d => {
+      const dt = parseDateBR(d.data);
+      if (dt && (!maxDate || dt > maxDate)) maxDate = dt;
+    });
+
+    return DADOS.filter(item => {
+      if (state.busca) {
+        const q = state.busca.toLowerCase();
+        const hay = [
+          item.id,
+          item.titulo,
+          item.alavancas,
+          item.confianca,
+          item.secoes?.analise,
+          item.secoes?.correcao
+        ].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+
+      if (state.alavanca) {
+        if (!(item.alavancas || '').toLowerCase().includes(state.alavanca.toLowerCase())) {
+          return false;
+        }
+      }
+
+      if (state.confianca) {
+        const tier = normalizeConfianca(item.confianca).tier;
+        if (tier !== state.confianca) return false;
+      }
+
+      if (state.status === 'resolvido' && !isResolvida(item)) return false;
+      if (state.status === 'pendente' && isResolvida(item)) return false;
+
+      if (state.notion === 'com' && !item.card) return false;
+      if (state.notion === 'sem' && item.card) return false;
+
+      if (state.periodo !== 'todos' && maxDate) {
+        const dt = parseDateBR(item.data);
+        if (dt) {
+          const diffDays = (maxDate - dt) / (1000 * 60 * 60 * 24);
+          if (diffDays > Number(state.periodo)) return false;
+        }
+      }
+
+      return true;
+    });
+  }
+
+  // Renderiza Lista / Tabela
+  function renderLista() {
+    const filtrados = getFilteredData();
+    const total = filtrados.length;
+    const totalPaginas = Math.max(1, Math.ceil(total / state.porPagina));
+    if (state.pagina > totalPaginas) state.pagina = totalPaginas;
+
+    const inicio = (state.pagina - 1) * state.porPagina;
+    const fim = Math.min(inicio + state.porPagina, total);
+    const paginaAtual = filtrados.slice(inicio, fim);
+
+    const listaEl = document.getElementById('lista');
+    if (!paginaAtual.length) {
+      listaEl.innerHTML = `<div class="empty-state">Nenhuma conversa encontrada com os filtros selecionados.</div>`;
+    } else {
+      listaEl.innerHTML = paginaAtual.map(item => {
+        const etapas = item.etapas || [];
+        const etAnalise = etapas.find(e => /an[áa]lise/i.test(e.nome)) || { rotulo: 'Feita', classe: 'bom' };
+        const etCorrecao = etapas.find(e => /corre[çc]/i.test(e.nome)) || { rotulo: 'Proposta', classe: 'duvida' };
+        const etDepois = etapas.find(e => /depois/i.test(e.nome)) || { rotulo: 'Pendente', classe: 'pendente' };
+
+        const notionCode = getNotionCode(item.card);
+        const notionHtml = item.card
+          ? `<a href="${escapeHtml(item.card)}" target="_blank" rel="noopener" class="notion-badge" title="Abrir card no Notion"><span class="notion-icon">N</span> ${notionCode}</a>`
+          : `<span class="notion-badge" style="color:var(--muted)"><span class="notion-icon">N</span> Pendente</span>`;
+
+        const hasNote = !!lsGet('fin_nota_' + item.id);
+
+        return `
+          <div class="table-row ${state.ativoId === item.id ? 'is-active' : ''}">
+            <div>
+              <div class="row-title">
+                <a href="#c-${encodeURIComponent(item.id)}" data-open-id="${escapeHtml(item.id)}">${escapeHtml(item.titulo)}</a>
+              </div>
+              <div class="row-meta">
+                ID: ${escapeHtml(item.id)} • ${escapeHtml(item.data)}
+                ${hasNote ? ' • <span style="color:var(--blue);font-weight:600">📝 Nota salva</span>' : ''}
+              </div>
+            </div>
+
+            <div class="alavancas-stack">${renderAlavancasList(item.alavancas)}</div>
+
+            <div>${renderConfiancaBadge(item.confianca)}</div>
+
+            <div class="mini-stepper">
+              <div class="step-item">
+                <span>Análise</span>
+                <span class="step-dot ${etAnalise.classe === 'bom' ? 'bom' : ''}"></span>
+                <span class="step-pill" style="background:var(--blue-bg);color:var(--blue)">${escapeHtml(etAnalise.rotulo)}</span>
+              </div>
+              <div class="step-item">
+                <span>Correção</span>
+                <span class="step-dot ${etCorrecao.classe === 'bom' ? 'duvida' : ''}"></span>
+                <span class="step-pill" style="background:var(--amber-bg);color:var(--amber)">${escapeHtml(etCorrecao.rotulo)}</span>
+              </div>
+              <div class="step-item">
+                <span>Validação</span>
+                <span class="step-dot ${etDepois.classe === 'bom' ? 'verde' : (etDepois.classe === 'ruim' ? 'ruim' : '')}"></span>
+                <span class="step-pill" style="background:${etDepois.classe === 'bom' ? 'var(--green-bg)' : 'var(--slate-bg)'};color:${etDepois.classe === 'bom' ? 'var(--green)' : 'var(--slate)'}">${escapeHtml(etDepois.rotulo)}</span>
+              </div>
+            </div>
+
+            <div>${notionHtml}</div>
+
+            <div style="text-align:right">
+              <a href="#c-${encodeURIComponent(item.id)}" data-open-id="${escapeHtml(item.id)}" class="btn btn-sm">Ver Análise →</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Rodapé com paginação
+    const rodapeEl = document.getElementById('rodape-tabela');
+    let pagButtons = '';
+    for (let p = 1; p <= totalPaginas; p++) {
+      if (p === 1 || p === totalPaginas || Math.abs(p - state.pagina) <= 1) {
+        pagButtons += `<button class="page-btn ${p === state.pagina ? 'active' : ''}" data-page="${p}">${p}</button>`;
+      } else if (Math.abs(p - state.pagina) === 2) {
+        pagButtons += `<span style="padding:0 4px">...</span>`;
+      }
+    }
+
+    rodapeEl.innerHTML = `
+      <div>Mostrando ${total ? inicio + 1 : 0}–${fim} de ${total} conversas</div>
+      <div class="pagination">
+        <button class="page-btn" data-page="${state.pagina - 1}" ${state.pagina <= 1 ? 'disabled' : ''}>‹ Anterior</button>
+        ${pagButtons}
+        <button class="page-btn" data-page="${state.pagina + 1}" ${state.pagina >= totalPaginas ? 'disabled' : ''}>Próxima ›</button>
+      </div>
+    `;
+  }
+
+  // Transforma o HTML interno da seção Correção para destacar "Atual" vs "Sugestão de Melhoria do Agente"
+  function enhanceCorrecaoHtml(rawHtml) {
+    if (!rawHtml) return '<p style="color:var(--muted)">Nenhuma correção sugerida registrada.</p>';
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = rawHtml;
+
+    // Estiliza cada sub-item n3
+    wrapper.querySelectorAll('details.sub.n3').forEach(sub => {
+      const summary = sub.querySelector('summary');
+      const corpo = sub.querySelector('.subcorpo');
+      if (!summary || !corpo) return;
+
+      // Extrai tag de alavanca do título (ex: [Guidance])
+      const titleText = summary.textContent.trim();
+      const matchTag = titleText.match(/^\[([^\]]+)\]\s*(.*)$/);
+      let badgeHtml = '';
+      if (matchTag) {
+        badgeHtml = renderAlavancaBadge(matchTag[1]);
+        summary.innerHTML = `
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+          <span>${escapeHtml(titleText)}</span>
+          <span class="sub-meta-right">${badgeHtml}</span>
+        `;
+      }
+
+      // Analisa parágrafos e blocos para separar Onde / Atual / Proposto / Por quê
+      const fullHtml = corpo.innerHTML;
+      const hasProposto = /Proposto\s*(\([^)]*\))?\s*:/i.test(corpo.textContent);
+
+      if (hasProposto) {
+        let ondeText = '';
+        let atualHtml = '';
+        let propostoHtml = '';
+        let porqueHtml = '';
+
+        // Quebra por blocos lógicos
+        const children = Array.from(corpo.childNodes);
+        let mode = 'intro';
+
+        children.forEach(node => {
+          const txt = (node.textContent || '').trim();
+          if (!txt) return;
+
+          if (node.nodeName === 'P') {
+            // Divide linhas com <br> dentro do mesmo <p>
+            const lines = node.innerHTML.split(/<br\s*\/?>/i);
+            lines.forEach(line => {
+              const plain = line.replace(/<[^>]+>/g, '').trim();
+              if (/^Onde\s*(\([^)]*\))?\s*:/i.test(plain)) {
+                ondeText = plain;
+              } else if (/^Atual\s*(\([^)]*\))?\s*:/i.test(plain)) {
+                mode = 'atual';
+                atualHtml += `<p>${line.replace(/^Atual\s*(\([^)]*\))?\s*:\s*/i, '')}</p>`;
+              } else if (/^Proposto\s*(\([^)]*\))?\s*:/i.test(plain)) {
+                mode = 'proposto';
+                const rest = line.replace(/^Proposto\s*(\([^)]*\))?\s*:\s*/i, '');
+                if (rest) propostoHtml += `<p>${rest}</p>`;
+              } else if (/^(Por qu[êe]|Conflitos|Obs\.?)\s*:/i.test(plain)) {
+                mode = 'porque';
+                porqueHtml += `<p>${line}</p>`;
+              } else {
+                if (mode === 'atual') atualHtml += `<p>${line}</p>`;
+                else if (mode === 'proposto') propostoHtml += `<p>${line}</p>`;
+                else if (mode === 'porque') porqueHtml += `<p>${line}</p>`;
+              }
+            });
+          } else if (node.nodeName === 'PRE' || node.nodeName === 'OL' || node.nodeName === 'UL') {
+            if (mode === 'atual') atualHtml += node.outerHTML;
+            else propostoHtml += node.outerHTML;
+          }
+        });
+
+        if (ondeText && summary.querySelector('.sub-meta-right')) {
+          summary.querySelector('.sub-meta-right').insertAdjacentHTML(
+            'afterbegin',
+            `<span>${escapeHtml(ondeText)}</span>`
+          );
+        }
+
+        if (propostoHtml) {
+          const gridClass = atualHtml ? 'diff-grid' : 'diff-grid single-col';
+          corpo.innerHTML = `
+            <div class="${gridClass}">
+              ${atualHtml ? `
+                <div class="diff-card-atual">
+                  <div class="diff-card-atual-label">Comportamento Atual</div>
+                  <div>${atualHtml}</div>
+                </div>
+              ` : ''}
+              <div class="diff-card-proposto">
+                <div class="diff-card-proposto-label">
+                  <span>💡</span>
+                  <span>Sugestão de Melhoria do Agente (Proposto)</span>
+                </div>
+                <div class="diff-card-proposto-body">${propostoHtml}</div>
+                ${porqueHtml ? `<div class="diff-porque">${porqueHtml}</div>` : ''}
+              </div>
+            </div>
+          `;
+        }
+      }
+    });
+
+    // Adiciona chevron nos details.sub restantes
+    wrapper.querySelectorAll('details.sub:not(.n3) > summary').forEach(sum => {
+      if (!sum.querySelector('.chevron')) {
+        sum.insertAdjacentHTML(
+          'afterbegin',
+          `<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>`
+        );
+      }
+    });
+
+    return wrapper.innerHTML;
+  }
+
+  function enhanceGenericSectionHtml(rawHtml) {
+    if (!rawHtml) return '<p style="color:var(--muted)">Sem registros nesta etapa.</p>';
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = rawHtml;
+    wrapper.querySelectorAll('details.sub > summary').forEach(sum => {
+      if (!sum.querySelector('.chevron')) {
+        sum.insertAdjacentHTML(
+          'afterbegin',
+          `<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>`
+        );
+      }
+    });
+    return wrapper.innerHTML;
+  }
+
+  // Abre Tela de Detalhe / Correção
+  function openDetalhe(id) {
+    const item = DADOS.find(d => d.id === id);
+    if (!item) {
+      closeDetalhe();
+      return;
+    }
+
+    state.ativoId = id;
+    document.getElementById('painel').hidden = true;
+    const detalheEl = document.getElementById('detalhe');
+    detalheEl.hidden = false;
+
+    const confInfo = normalizeConfianca(item.confianca);
+    const notionCode = getNotionCode(item.card);
+    const etapas = item.etapas || [];
+    const etAnalise = etapas.find(e => /an[áa]lise/i.test(e.nome)) || { rotulo: 'Feita', classe: 'bom' };
+    const etAntes = etapas.find(e => /antes/i.test(e.nome)) || { rotulo: 'Pendente', classe: 'pendente' };
+    const etCorrecao = etapas.find(e => /corre[çc]/i.test(e.nome)) || { rotulo: 'Proposta', classe: 'bom' };
+    const etDepois = etapas.find(e => /depois/i.test(e.nome)) || { rotulo: 'Aguardando', classe: 'pendente' };
+
+    const savedNote = lsGet('fin_nota_' + item.id);
+    const lastSync = lsGet('fin_nota_sync_' + item.id);
+
+    // Extrai linha "Gerado em: ..." da correção se existir
+    let geradoEmSub = `Analisada em ${item.data}`;
+    const matchGerado = (item.secoes?.correcao || '').match(/Gerado em:[^<]+/);
+    if (matchGerado) geradoEmSub = matchGerado[0];
+
+    detalheEl.innerHTML = `
+      <a href="#" class="back-link" id="btn-voltar">← Voltar para Todas as conversas</a>
+
+      <div class="detail-header">
+        <h1>${escapeHtml(item.titulo)}</h1>
+        <div class="detail-meta">
+          <span>Conversa ID: <strong>${escapeHtml(item.id)}</strong></span>
+          <span>•</span>
+          <span>Analisada em ${escapeHtml(item.data)}</span>
+          ${item.card ? `
+            <span>•</span>
+            <span>Card no Notion: <a href="${escapeHtml(item.card)}" target="_blank" rel="noopener"><strong>${notionCode}</strong></a></span>
+          ` : ''}
+        </div>
+      </div>
+
+      <!-- Barra de Alavancas, Confiança e Botões Expandir/Colapsar -->
+      <div class="meta-bar">
+        <div class="meta-card">
+          <div class="meta-card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Alavancas de Melhoria</span>
+          </div>
+          <div class="alavancas-stack">${renderAlavancasList(item.alavancas)}</div>
+        </div>
+
+        <div class="meta-card">
+          <div class="meta-card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Nível de Confiança</span>
+          </div>
+          <div class="confidence-row">
+            ${renderConfiancaBadge(item.confianca)}
+            <div class="confidence-bar">
+              <div class="confidence-bar-fill" style="width:${confInfo.pct}%;background:${confInfo.color}"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="meta-actions">
+          <button class="btn" type="button" id="btn-expandir-tudo">↗ Expandir todos</button>
+          <button class="btn" type="button" id="btn-colapsar-tudo">↙ Colapsar todos</button>
+        </div>
+      </div>
+
+      <!-- SEÇÃO 1: ANÁLISE -->
+      <details class="section-card">
+        <summary>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+          <span>Análise</span>
+          <span class="badge badge-alta">${escapeHtml(etAnalise.rotulo)}</span>
+          <div class="summary-tags">
+            <span class="dot-tag"><i style="background:#EF4444"></i> Erro identificado</span>
+            <span class="dot-tag"><i style="background:#F59E0B"></i> Causa e Alavancas</span>
+            <span class="dot-tag"><i style="background:#10B981"></i> Critérios de validação</span>
+          </div>
+        </summary>
+        <div class="section-body subcorpo">
+          ${enhanceGenericSectionHtml(item.secoes?.analise)}
+        </div>
+      </details>
+
+      <!-- SEÇÃO 2: CORREÇÃO SUGERIDA (EM DESTAQUE) -->
+      <details class="section-card correcao-highlight" open>
+        <summary>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:#B45309"><polyline points="9 18 15 12 9 6"/></svg>
+          <div class="correcao-title-group">
+            <div class="correcao-title-top">
+              <span>✨ CORREÇÃO SUGERIDA</span>
+              <span class="badge badge-media">${escapeHtml(etCorrecao.rotulo)} • Prioritário</span>
+            </div>
+            <div class="correcao-subtitle">${escapeHtml(geradoEmSub)}</div>
+          </div>
+          <span class="badge-recomendada">💡 Melhoria Recomendada</span>
+        </summary>
+        <div class="section-body subcorpo">
+          ${enhanceCorrecaoHtml(item.secoes?.correcao)}
+        </div>
+      </details>
+
+      <!-- SEÇÃO 3: SIMULAÇÃO ANTES -->
+      <details class="section-card">
+        <summary>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+          <span>Simulação antes da correção</span>
+          <span class="badge ${etAntes.classe === 'bom' ? 'badge-alta' : (etAntes.classe === 'ruim' ? 'badge-baixa' : 'badge-media')}" style="margin-left:auto">${escapeHtml(etAntes.rotulo)}</span>
+        </summary>
+        <div class="section-body subcorpo">
+          ${enhanceGenericSectionHtml(item.secoes?.antes)}
+        </div>
+      </details>
+
+      <!-- SEÇÃO 4: SIMULAÇÃO DEPOIS -->
+      <details class="section-card">
+        <summary>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+          <span>Simulação depois da correção</span>
+          <span class="badge ${etDepois.classe === 'bom' ? 'badge-alta' : (etDepois.classe === 'duvida' ? 'badge-media' : 'badge-neutro')}" style="margin-left:auto">${escapeHtml(etDepois.rotulo)}</span>
+        </summary>
+        <div class="section-body subcorpo">
+          ${enhanceGenericSectionHtml(item.secoes?.depois)}
+        </div>
+      </details>
+
+      <!-- CAMPO DE NOTAS MANUAIS & NOTION SYNC -->
+      <section class="notes-card">
+        <div class="notes-header">
+          <h2 class="notes-title">📝 Análise Manual &amp; Notas da Tarefa</h2>
+          <div class="notes-sub">
+            <span>🔗 O comentário abaixo será salvo e copiado formatado para o Card do Notion:</span>
+            ${item.card ? `<a href="${escapeHtml(item.card)}" target="_blank" rel="noopener"><strong>"${escapeHtml(item.titulo.slice(0, 65))}..." (${notionCode})</strong></a>` : '<strong>Sem card vinculado</strong>'}
+          </div>
+        </div>
+
+        <textarea class="notes-textarea" id="campo-nota-manual" placeholder="Escreva aqui sua análise manual, observações de validação ou ajustes feitos para registrar no card do Notion...">${escapeHtml(savedNote)}</textarea>
+
+        <div class="notes-footer">
+          <div class="sync-status ${lastSync ? '' : 'pending'}" id="status-sync-notion">
+            ${lastSync
+              ? `✓ Comentário salvo e copiado para o Notion (${notionCode || 'Área de transferência'}) • ${escapeHtml(lastSync)}`
+              : 'Aguardando preenchimento para copiar ao card do Notion'}
+          </div>
+          <div style="display:flex;gap:8px">
+            ${item.card ? `<a href="${escapeHtml(item.card)}" target="_blank" rel="noopener" class="btn">Abrir Card no Notion ↗</a>` : ''}
+            <button type="button" class="btn btn-primary" id="btn-salvar-copiar-notion">
+              <span class="notion-icon" style="border-color:#fff">N</span>
+              <span>Salvar e Copiar para o Notion</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    `;
+
+    // Eventos da tela de detalhe
+    document.getElementById('btn-voltar').addEventListener('click', (e) => {
+      e.preventDefault();
+      closeDetalhe();
+    });
+
+    document.getElementById('btn-expandir-tudo').addEventListener('click', () => {
+      detalheEl.querySelectorAll('details').forEach(d => d.open = true);
+    });
+
+    document.getElementById('btn-colapsar-tudo').addEventListener('click', () => {
+      detalheEl.querySelectorAll('details').forEach(d => d.open = false);
+    });
+
+    const textarea = document.getElementById('campo-nota-manual');
+    const statusEl = document.getElementById('status-sync-notion');
+
+    // Auto-save enquanto digita
+    textarea.addEventListener('input', () => {
+      lsSet('fin_nota_' + item.id, textarea.value);
+    });
+
+    // Salvar e copiar formatado para o Notion
+    document.getElementById('btn-salvar-copiar-notion').addEventListener('click', async () => {
+      const textoNota = textarea.value.trim();
+      lsSet('fin_nota_' + item.id, textoNota);
+
+      const agora = new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+      lsSet('fin_nota_sync_' + item.id, agora);
+
+      const payloadNotion = [
+        `📋 Análise Manual — Conversa #${item.id} (${item.data})`,
+        `Alavancas: ${item.alavancas || '-'} | Confiança: ${item.confianca || '-'}`,
+        ``,
+        textoNota || '(Sem observações adicionais)',
+        item.card ? `\nCard Notion: ${item.card}` : ''
+      ].join('\n').trim();
+
+      try {
+        await navigator.clipboard.writeText(payloadNotion);
+        statusEl.className = 'sync-status';
+        statusEl.innerHTML = `✓ Comentário copiado para o Notion ${notionCode ? '(' + notionCode + ')' : ''} • ${agora}`;
+      } catch (err) {
+        statusEl.className = 'sync-status';
+        statusEl.innerHTML = `✓ Nota salva localmente • ${agora}`;
+      }
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function closeDetalhe() {
+    state.ativoId = null;
+    document.getElementById('detalhe').hidden = true;
+    document.getElementById('painel').hidden = false;
+    setHash('#');
+    renderLista();
+  }
+
+  // Exportação CSV
+  function exportCSV() {
+    const rows = getFilteredData();
+    const header = ['ID', 'Data', 'Titulo', 'Alavancas', 'Confianca', 'Status', 'Card_Notion', 'Nota_Manual'];
+    const csvLines = [header.join(';')];
+
+    rows.forEach(r => {
+      const nota = lsGet('fin_nota_' + r.id).replace(/[\r\n;]+/g, ' ');
+      const line = [
+        r.id,
+        r.data,
+        `"${(r.titulo || '').replace(/"/g, '""')}"`,
+        `"${(r.alavancas || '').replace(/"/g, '""')}"`,
+        `"${(r.confianca || '').replace(/"/g, '""')}"`,
+        isResolvida(r) ? 'Resolvida' : 'Pendente',
+        r.card || '',
+        `"${nota.replace(/"/g, '""')}"`
+      ];
+      csvLines.push(line.join(';'));
+    });
+
+    const blob = new Blob(['﻿' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'melhorias-fin.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // Inicialização de Eventos da Tela Inicial
+  document.getElementById('nav-home').addEventListener('click', closeDetalhe);
+  document.getElementById('nav-tab-conversas').addEventListener('click', closeDetalhe);
+
+  document.getElementById('busca').addEventListener('input', (e) => {
+    state.busca = e.target.value;
+    state.pagina = 1;
+    renderLista();
+  });
+
+  function bindChipGroup(containerId, stateKey, allowToggleOff = true) {
+    const container = document.getElementById(containerId);
+    container.addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      const val = chip.dataset.val;
+      if (allowToggleOff && state[stateKey] === val) {
+        state[stateKey] = '';
+        chip.classList.remove('active');
+      } else {
+        container.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        state[stateKey] = val;
+      }
+      state.pagina = 1;
+      renderLista();
+    });
+  }
+
+  bindChipGroup('filtro-alavanca', 'alavanca', true);
+  bindChipGroup('filtro-confianca', 'confianca', true);
+  bindChipGroup('filtro-status', 'status', true);
+  bindChipGroup('filtro-notion', 'notion', true);
+  bindChipGroup('filtro-periodo', 'periodo', false);
+
+  document.getElementById('btn-limpar-filtros').addEventListener('click', () => {
+    state.busca = '';
+    state.alavanca = '';
+    state.confianca = '';
+    state.status = '';
+    state.notion = '';
+    state.periodo = 'todos';
+    state.pagina = 1;
+    document.getElementById('busca').value = '';
+    document.querySelectorAll('.filter-chips .chip').forEach(c => c.classList.remove('active'));
+    document.querySelector('#filtro-periodo .chip[data-val="todos"]').classList.add('active');
+    renderLista();
+  });
+
+  document.getElementById('btn-exportar-csv').addEventListener('click', exportCSV);
+
+  document.getElementById('lista').addEventListener('click', (e) => {
+    const link = e.target.closest('[data-open-id]');
+    if (link) {
+      e.preventDefault();
+      const id = link.dataset.openId;
+      setHash('#c-' + encodeURIComponent(id));
+      openDetalhe(id);
+    }
+  });
+
+  document.getElementById('rodape-tabela').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-page]');
+    if (btn && !btn.disabled) {
+      state.pagina = Number(btn.dataset.page);
+      renderLista();
+    }
+  });
+
+  // Rota pelo hash: aceita #c-<id> (padrão do projeto) e #/<id>
+  function rota() {
+    const id = idDoHash();
+    if (id) { if (state.ativoId !== id) openDetalhe(id); }
+    else if (!document.getElementById('detalhe').hidden) closeDetalhe();
+  }
+  window.addEventListener('hashchange', rota);
+
+  // Boot inicial
+  renderKPIs();
+  renderLista();
+  rota();
+})();
+</script>
+</body>
+</html>
